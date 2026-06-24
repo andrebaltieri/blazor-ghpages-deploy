@@ -1,0 +1,220 @@
+﻿@using BlazorDeploy.Models
+@using BlazorDeploy.Services
+@using Microsoft.Extensions.Localization
+
+@inject IPortfolioService PortfolioService
+@inject IStringLocalizer<BlazorDeploy.Resources.App> Loc
+
+@inherits ComponentBase
+
+<section id="sobre" class="section-about">
+    @if (AboutMatheusDelmondesModels == null)
+    {
+        <div class="d-flex justify-content-center align-items-center" style="min-height: 300px;">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">@Loc["Lbl_Loading"]...</span>
+            </div>
+        </div>
+    }
+    else
+    {
+        var about = AboutMatheusDelmondesModels.FirstOrDefault();
+
+        if (about is null) return;
+
+        <div class="container">
+            <div class="text-center mb-5 animate-up">
+                <h2 class="display-5 fw-bold mb-3">@about.DisplayAboutMeTitle</h2>
+                <div class="lead text-muted mx-auto" style="max-width: 800px;">
+                    @((MarkupString)about.DisplayAboutMeContent)
+                </div>
+                <div class="mt-4 p-3 bg-light rounded-3 d-inline-block shadow-sm">
+                    <h5 class="fw-bold mb-2">@about.DisplayAboutPortfolioTitle</h5>
+                    <p class="mb-0 small text-secondary">@about.DisplayAboutPortfolioContent</p>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-5">
+                <div class="col-md-6 animate-up delay-1">
+                    <div class="card h-100 border-0 shadow-hover card-mindset">
+                        <div class="card-body p-4">
+                            <div class="icon-box bg-primary-subtle text-primary mb-3">
+                                <i class="bi bi-cpu"></i> 🧠
+                            </div>
+                            <h3 class="h4 card-title fw-bold">@about.DisplayDeveloperMindsetTitle</h3>
+                            <p class="card-text text-secondary">@about.DisplayDeveloperMindsetContent</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 animate-up delay-2">
+                    <div class="card h-100 border-0 shadow-hover card-mindset">
+                        <div class="card-body p-4">
+                            <div class="icon-box bg-success-subtle text-success mb-3">
+                                <i class="bi bi-people"></i>
+                                🚀
+                            </div>
+                            <h3 class="h4 card-title fw-bold">@about.DisplayTechLeadMindsetTitle</h3>
+                            <p class="card-text text-secondary">@about.DisplayTechLeadMindsetContent</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="text-center mb-4 fw-bold">@Loc["Lbl_Proficiency"]</h3>
+            <div class="row g-4 mb-5">
+                <div class="col-md-6 col-lg-4 animate-up delay-1">
+                    <div class="card h-100 border-start border-4 border-primary shadow-sm card-tech">
+                        <div class="card-body">
+                            <h4 class="h5 fw-bold text-primary">@about.DisplayDotnetAndAutomationTitle</h4>
+                            <p class="small text-secondary mb-0">@about.DisplayDotnetAndAutomationContent</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 animate-up delay-2">
+                    <div class="card h-100 border-start border-4 border-warning shadow-sm card-tech">
+                        <div class="card-body">
+                            <h4 class="h5 fw-bold text-warning">@about.DisplayPythonAndAutomationTitle</h4>
+                            <p class="small text-secondary mb-0">@about.DisplayPythonAndAutomationContent</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 animate-up delay-3">
+                    <div class="card h-100 border-start border-4 border-danger shadow-sm card-tech">
+                        <div class="card-body">
+                            <h4 class="h5 fw-bold text-danger">@about.DisplayJavaAndSpringTitle</h4>
+                            <p class="small text-secondary mb-0">@about.DisplayJavaAndSpringContent</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 animate-up delay-4">
+                    <div class="card h-100 bg-dark text-white shadow-sm card-tech">
+                        <div class="card-body">
+                            <h4 class="h5 fw-bold">@about.DisplayAngularAndReactTitle</h4>
+                            <p class="small opacity-75 mb-0">@about.DisplayAngularAndReactContent</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 animate-up delay-5">
+                    <div class="card h-100 bg-secondary text-white shadow-sm card-tech">
+                        <div class="card-body">
+                            <h4 class="h5 fw-bold">@about.DisplayMobileAndMultiplatformTitle</h4>
+                            <p class="small opacity-75 mb-0">@about.DisplayMobileAndMultiplatformContent</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta-box text-center p-5 rounded-4 animate-up delay-3">
+                <h3 class="fw-bold mb-3">@about.DisplayInvitationTitle</h3>
+                <p class="mb-4 text-muted mx-auto" style="max-width: 600px;">@about.DisplayInvitationContent</p>
+
+                <div class="contact-highlight p-3 bg-white rounded-3 shadow-sm d-inline-block">
+                    <h5 class="fw-bold text-primary mb-1">@about.DisplayContactTitle</h5>
+                    <p class="mb-0">@about.DisplayContactContent</p>
+                </div>
+            </div>
+        </div>
+    }
+</section>
+
+@code {
+    private HashSet<AboutMatheusDelmondesModel> AboutMatheusDelmondesModels { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        AboutMatheusDelmondesModels = await PortfolioService.GetAboutMatheusDelmondesAsync();
+    }
+}
+
+<style>
+    .section-about {
+        padding: 80px 0;
+        background: linear-gradient(to bottom, #ffffff, #f8f9fa);
+    }
+
+    /* Cards com efeito de elevação */
+    .shadow-hover {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .shadow-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+        }
+
+    /* Ícones de Mindset */
+    .icon-box {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+    }
+
+    /* Cards de Tecnologia */
+    .card-tech {
+        transition: transform 0.2s ease;
+    }
+
+        .card-tech:hover {
+            transform: scale(1.02);
+        }
+
+    /* CTA Box */
+    .cta-box {
+        background: rgb(240,242,245);
+        background: linear-gradient(135deg, rgba(240,242,245,1) 0%, rgba(255,255,255,1) 100%);
+        border: 1px solid #e9ecef;
+    }
+
+    /* Animações simples de entrada */
+    .animate-up {
+        animation: fadeInUp 0.8s ease-out forwards;
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    .delay-1 {
+        animation-delay: 0.1s;
+    }
+
+    .delay-2 {
+        animation-delay: 0.2s;
+    }
+
+    .delay-3 {
+        animation-delay: 0.3s;
+    }
+
+    .delay-4 {
+        animation-delay: 0.4s;
+    }
+
+    .delay-5 {
+        animation-delay: 0.5s;
+    }
+
+    @@keyframes fadeInUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Mobile adjustments */
+    @@media (max-width: 768px) {
+        .display-5 {
+            font-size: 2rem;
+        }
+
+        .p-5 {
+            padding: 2rem !important;
+        }
+    }
+</style>
